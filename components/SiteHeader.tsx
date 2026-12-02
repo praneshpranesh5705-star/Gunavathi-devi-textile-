@@ -34,6 +34,7 @@ export default function SiteHeader() {
 
   const links = [
     { href: "#collections", label: "Collections" },
+    { href: "#technology", label: "Technology" },
     { href: "#about", label: "About" },
     { href: "#contact", label: "Contact" },
   ];
