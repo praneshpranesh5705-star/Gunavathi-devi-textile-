@@ -12,6 +12,7 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import ProductCard from "@/components/ProductCard";
 import SetupNotice from "@/components/SetupNotice";
+import TechnologyShowcase from "@/components/TechnologyShowcase";
 import { listPublishedProducts } from "@/lib/products";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { whatsappLink } from "@/lib/types";
@@ -112,6 +113,8 @@ export default async function Home() {
               ))}
             </div>
           </section>
+
+          <TechnologyShowcase />
 
           {/* ---------------------------------------------------------------- */}
           {/* Collection                                                       */}
