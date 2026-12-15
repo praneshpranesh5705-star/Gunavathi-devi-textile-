@@ -11,7 +11,7 @@
 --   2. Row Level Security so visitors can read published rows and only a
 --      signed-in owner can write
 --   3. `product-images` storage bucket + its access policies
---   4. The four original products as seed data
+--   4. An empty tape catalogue ready for real product listings
 -- ===========================================================================
 
 
