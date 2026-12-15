@@ -44,6 +44,14 @@ export default async function ProductPage({ params }: Params) {
   const product = await getProductBySlug(slug);
 
   if (!product) notFound();
+  const specifications: [string, string][] = [
+    ["Availability", ({ in_stock: "In stock", out_of_stock: "Out of stock", made_to_order: "Made to order", ask: "Ask us" } as const)[product.availabilityStatus]],
+    ...(product.stockQuantity !== null ? [["Stock", String(product.stockQuantity)] as [string, string]] : []),
+    ...(product.width ? [["Width", product.width] as [string, string]] : []),
+    ...(product.length ? [["Length", product.length] as [string, string]] : []),
+    ...(product.color ? [["Colour", product.color] as [string, string]] : []),
+    ...(product.minimumOrder ? [["Minimum order", product.minimumOrder] as [string, string]] : []),
+  ];
 
   return (
     <main>
@@ -81,14 +89,7 @@ export default async function ProductPage({ params }: Params) {
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-3">
-              {[
-                ["Availability",({in_stock:"In stock",out_of_stock:"Out of stock",made_to_order:"Made to order",ask:"Ask us"})[product.availabilityStatus]],
-                ...(product.stockQuantity !== null ? [["Stock",String(product.stockQuantity)]] : []),
-                ...(product.width ? [["Width",product.width]] : []),
-                ...(product.length ? [["Length",product.length]] : []),
-                ...(product.color ? [["Colour",product.color]] : []),
-                ...(product.minimumOrder ? [["Minimum order",product.minimumOrder]] : []),
-              ].map(([label,value]) => <div key={label} className="rounded-xl bg-[#f5f1eb] p-4"><span className="block text-xs muted">{label}</span><b className="block mt-1 text-sm text-deep">{value}</b></div>)}
+              {specifications.map(([label, value]) => <div key={label} className="rounded-xl bg-[#f5f1eb] p-4"><span className="block text-xs muted">{label}</span><b className="block mt-1 text-sm text-deep">{value}</b></div>)}
             </div>
 
             <a
