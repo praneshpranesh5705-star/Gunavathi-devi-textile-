@@ -80,6 +80,17 @@ export default async function ProductPage({ params }: Params) {
               <span className="muted">{product.unit}</span>
             </div>
 
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              {[
+                ["Availability",({in_stock:"In stock",out_of_stock:"Out of stock",made_to_order:"Made to order",ask:"Ask us"})[product.availabilityStatus]],
+                ...(product.stockQuantity !== null ? [["Stock",String(product.stockQuantity)]] : []),
+                ...(product.width ? [["Width",product.width]] : []),
+                ...(product.length ? [["Length",product.length]] : []),
+                ...(product.color ? [["Colour",product.color]] : []),
+                ...(product.minimumOrder ? [["Minimum order",product.minimumOrder]] : []),
+              ].map(([label,value]) => <div key={label} className="rounded-xl bg-[#f5f1eb] p-4"><span className="block text-xs muted">{label}</span><b className="block mt-1 text-sm text-deep">{value}</b></div>)}
+            </div>
+
             <a
               href={whatsappLink(product.name)}
               target="_blank"
