@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listPublishedMedia } from "@/lib/media";
+import { whatsappLink } from "@/lib/types";
 import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Ruler, Palette, PackageCheck, Layers3, Scissors, Sparkles } from "lucide-react";
 
 const products = [
@@ -101,7 +102,7 @@ export default async function HomePage() {
         <div className="tape-feature-grid">{features.map(({icon:Icon,title,text},i)=><div className="tape-feature reveal" key={title}><span className="tape-feature-icon"><Icon/></span><small>0{i+1}</small><h3>{title}</h3><p>{text}</p></div>)}</div>
       </section>
 
-      <section className="tape-cta" id="contact"><div className="reveal"><span className="tape-kicker">LET'S TALK TAPES</span><h2>Have a product<br/><em>requirement?</em></h2><p>Tell us which tape you need, the quantity and any preferred specifications. We’ll help you with the next step.</p></div><div className="tape-cta-actions reveal"><Link href="/products" className="tape-btn tape-btn-light">View product catalogue <ArrowRight size={17}/></Link><a href="https://wa.me/" className="tape-btn tape-btn-outline"><MessageCircle size={17}/> WhatsApp enquiry</a><small>Business WhatsApp number needs to be added before launch.</small></div></section>
+      <section className="tape-cta" id="contact"><div className="reveal"><span className="tape-kicker">LET'S TALK TAPES</span><h2>Have a product<br/><em>requirement?</em></h2><p>Tell us which tape you need, the quantity and any preferred specifications. We’ll help you with the next step.</p></div><div className="tape-cta-actions reveal"><Link href="/products" className="tape-btn tape-btn-light">View product catalogue <ArrowRight size={17}/></Link><a href={whatsappLink()} target="_blank" rel="noreferrer" className="tape-btn tape-btn-outline"><MessageCircle size={17}/> WhatsApp enquiry</a></div></section>
 
       <footer className="tape-footer"><Link href="/" className="tape-brand footer-tape-brand"><span className="tape-brand-icon">G<span>✳</span></span><span><strong>GUNAVATHI DEVI</strong><small>TEXTILE TAPES & WOVEN PRODUCTS</small></span></Link><p>Name Rope&nbsp; · &nbsp;Name Tape&nbsp; · &nbsp;Plain Tape</p><div><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a><Link href="/admin">Admin</Link></div><small>© {new Date().getFullYear()} Gunavathi Devi Textiles. All rights reserved.</small></footer>
     </main>
