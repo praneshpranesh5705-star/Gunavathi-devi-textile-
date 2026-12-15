@@ -37,11 +37,11 @@ You should see **Success. No rows returned**. That is correct — the file creat
 - **Row Level Security** policies: anyone may read published products; only a signed-in user may add, edit or delete.
 - A **`product-images`** storage bucket, publicly readable but writable only by a signed-in user.
 
-> **Safe to re-run.** Every statement is idempotent, and the seed data is only inserted if the table is empty. If something goes wrong, just run the whole file again.
+**Safe to re-run:** the schema uses idempotent table, column and policy setup statements. No sample product records or sample prices are inserted.
 
 ### Verify it worked
 
-Open **Table Editor** in the sidebar. You should see an empty `products` table. Add only your real tape products from the admin page; do not enter estimated prices or stock values. Woven Name Rope, Custom Textile Labels.
+Open **Table Editor** in the sidebar. You should see an empty `products` table. Add only your real Name Rope, Name Tape and Plain Tape products from the admin page. Enter actual prices and quantities only when confirmed.
 
 ---
 
