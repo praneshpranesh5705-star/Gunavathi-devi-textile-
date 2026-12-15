@@ -1,70 +1,91 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Menu, Phone, Sparkles, Truck, ShieldCheck, Heart, Instagram } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Ruler, Palette, PackageCheck, Layers3, Scissors, Sparkles } from "lucide-react";
 
-const collections = [
-  { name: "Elegant Sarees", detail: "Timeless drapes for every celebration", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85", tag: "HERITAGE" },
-  { name: "Everyday Essentials", detail: "Comfort woven into every thread", image: "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=900&q=85", tag: "EVERYDAY" },
-  { name: "Fabric & Dress Materials", detail: "Find the perfect fabric for your style", image: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=900&q=85", tag: "MAKE IT YOURS" },
+const products = [
+  {
+    name: "Name Rope",
+    subtitle: "Woven identity, made to order",
+    detail: "For clear, consistent identification and textile finishing.",
+    image: "https://s.alicdn.com/@sc04/kf/H402b83de291c4f98ba8b2f57638f36742/Dansky-High-Quality-Webbing-Custom-Jacquard-Recycled-Polyester-Nylon-Webbing-Strap-Tape.jpg",
+    tag: "01 / CUSTOM WOVEN",
+  },
+  {
+    name: "Name Tape",
+    subtitle: "Names woven into every strip",
+    detail: "Name and lettering options for uniforms, garments and labels.",
+    image: "https://cashsnametapes.co.uk/cdn/shop/files/RIMG0355_1200x1200.jpg?v=1699526479",
+    tag: "02 / PERSONALised",
+  },
+  {
+    name: "Plain Tape",
+    subtitle: "A clean, versatile textile essential",
+    detail: "Simple tape options for a wide range of textile applications.",
+    image: "https://absoluteindustrial.co.uk/cdn/shop/files/WEBCHW_V2_WHITE.jpg?v=1754664157&width=1600",
+    tag: "03 / EVERYDAY BASIC",
+  },
+];
+
+const features = [
+  { icon: Ruler, title: "Width & size options", text: "Ask us about available widths, lengths and specifications." },
+  { icon: Palette, title: "Colour choices", text: "Discuss suitable colour combinations and tape finishes." },
+  { icon: Layers3, title: "Made for your requirement", text: "Share the product type and intended use with our team." },
+  { icon: PackageCheck, title: "Bulk enquiries", text: "Contact us for roll quantities, availability and bulk orders." },
 ];
 
 export default function HomePage() {
   return (
-    <main className="site-shell">
-      <div className="announcement">A little tradition. A lot of love. &nbsp;·&nbsp; Welcome to Gunavathi Devi Textiles</div>
-      <header className="site-header">
-        <Link href="/" className="brand" aria-label="Gunavathi Devi Textiles home">
-          <span className="brand-mark">G<span>✳</span></span>
-          <span className="brand-copy"><strong>GUNAVATHI DEVI</strong><small>TEXTILES · SINCE GENERATIONS</small></span>
-        </Link>
-        <nav className="desktop-nav">
-          <Link href="/">Home</Link><Link href="/products">Shop collections</Link><a href="#story">Our story</a><a href="#visit">Contact</a>
-        </nav>
-        <div className="header-actions"><Link href="/products" className="header-cta">Explore products <ArrowUpRight size={15}/></Link><button className="mobile-menu" aria-label="Menu"><Menu/></button></div>
+    <main className="tape-site">
+      <div className="tape-topline">GUNAVATHI DEVI TEXTILES <span>·</span> NAME ROPE · NAME TAPE · PLAIN TAPE</div>
+      <header className="tape-header">
+        <Link href="/" className="tape-brand"><span className="tape-brand-icon">G<span>✳</span></span><span><strong>GUNAVATHI DEVI</strong><small>TEXTILE TAPES & WOVEN PRODUCTS</small></span></Link>
+        <nav className="tape-nav"><a href="#products">Products</a><a href="#capabilities">Specifications</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+        <Link href="/products" className="tape-header-cta">Explore products <ArrowUpRight size={16}/></Link>
+        <button className="tape-mobile-menu" aria-label="Menu"><Menu/></button>
       </header>
 
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <div className="eyebrow light"><span/> THE ART OF EVERYDAY ELEGANCE</div>
-          <h1>Threads of<br/><em>tradition,</em><br/>woven for you.</h1>
-          <p>Discover beautiful textiles chosen with care — where timeless craftsmanship meets the way you live today.</p>
-          <div className="hero-buttons"><Link href="/products" className="button button-light">Explore the collection <ArrowRight size={17}/></Link><a href="#story" className="text-link light-link">Our story <span>↗</span></a></div>
+      <section className="tape-hero">
+        <div className="tape-hero-photo"/>
+        <div className="tape-hero-overlay"/>
+        <div className="tape-hero-copy reveal">
+          <span className="tape-kicker"><i/> TEXTILE TAPES, MADE WITH CARE</span>
+          <h1>Every thread<br/>has a <em>purpose.</em></h1>
+          <p>Explore our focused range of name rope, name tape and plain tape — textile essentials for manufacturers, businesses and everyday requirements.</p>
+          <div className="tape-hero-actions"><a className="tape-btn tape-btn-light" href="#products">Explore our tapes <ArrowRight size={17}/></a><a className="tape-link-light" href="#about">Know about us ↗</a></div>
         </div>
-        <div className="hero-note"><span>01 / 03</span><i/> A LEGACY IN EVERY THREAD</div>
-        <div className="hero-stamp"><span>MADE</span><strong>WITH<br/>CARE</strong><span>ALWAYS</span></div>
+        <div className="tape-hero-bottom"><span>WOVEN TEXTILE PRODUCTS</span><span>01 — 03</span></div>
       </section>
 
-      <section className="intro-strip">
-        <div><span className="eyebrow">A WARM WELCOME</span><h2>Good fabric.<br/><em>Good feeling.</em></h2></div>
-        <p>At Gunavathi Devi Textiles, we believe the right fabric makes every moment feel special. Explore our carefully selected range and find something that feels just right for you.</p>
-        <Link href="/products" className="round-link" aria-label="View products"><ArrowUpRight/></Link>
+      <div className="tape-marquee" aria-label="Our products"><div>NAME ROPE <b>✳</b> NAME TAPE <b>✳</b> PLAIN TAPE <b>✳</b> TEXTILE TAPES <b>✳</b> NAME ROPE <b>✳</b> NAME TAPE <b>✳</b> PLAIN TAPE <b>✳</b></div></div>
+
+      <section className="tape-intro reveal" id="about">
+        <div><span className="tape-kicker dark-kicker">OUR PRODUCT FOCUS</span><h2>Specialists in<br/><em>textile tapes.</em></h2></div>
+        <p>We keep our range focused on the products we make and supply: name rope, name tape and plain tape. Browse the categories below and contact us to discuss the exact specification you need.</p>
+        <span className="tape-intro-mark">GDT<br/><small>TEXTILES</small></span>
       </section>
 
-      <section className="collections section-pad" id="collections">
-        <div className="section-heading"><div><span className="eyebrow">CURATED FOR YOU</span><h2>Find your <em>favourite.</em></h2></div><Link href="/products" className="under-link">View all products <ArrowUpRight size={16}/></Link></div>
-        <div className="collection-grid">
-          {collections.map((item, i) => <Link href="/products" className="collection-card" key={item.name}>
-            <div className="collection-photo" style={{backgroundImage:`url("${item.image}")`}}><span className="photo-tag">{item.tag}</span><span className="photo-arrow"><ArrowUpRight/></span></div>
-            <div className="collection-meta"><div><h3>{item.name}</h3><p>{item.detail}</p></div><span>0{i+1}</span></div>
+      <section className="tape-products" id="products">
+        <div className="tape-section-head reveal"><div><span className="tape-kicker dark-kicker">THE COLLECTION</span><h2>Three products.<br/><em>Many possibilities.</em></h2></div><p>Choose a product to explore. For pricing, stock and custom requirements, send us an enquiry.</p></div>
+        <div className="tape-product-grid">
+          {products.map((p, i) => <Link href="/products" className="tape-product-card reveal" key={p.name}>
+            <div className="tape-product-image" style={{ backgroundImage: `url("${p.image}")` }}><span>{p.tag}</span><b><ArrowUpRight/></b></div>
+            <div className="tape-product-info"><div><h3>{p.name}</h3><strong>{p.subtitle}</strong><p>{p.detail}</p></div><span className="tape-product-number">0{i+1}</span></div>
           </Link>)}
         </div>
       </section>
 
-      <section className="story-band" id="story">
-        <div className="story-image"/>
-        <div className="story-copy"><span className="eyebrow light">MORE THAN JUST TEXTILES</span><h2>Woven with<br/><em>care. Chosen</em><br/>with love.</h2><p>Every texture tells a story. Every colour carries a feeling. We bring together pieces that celebrate the beauty of textiles and the people who make them part of everyday life.</p><Link href="/products" className="button button-outline">Discover our collection <ArrowRight size={16}/></Link></div>
+      <section className="tape-detail-band">
+        <div className="tape-detail-image reveal"><div className="tape-detail-label">TEXTURE<br/><em>MATTERS.</em></div></div>
+        <div className="tape-detail-copy reveal"><span className="tape-kicker">A CLOSER LOOK</span><h2>Made to meet<br/><em>your requirement.</em></h2><p>Different applications call for different tape widths, colours, textures and roll lengths. Tell us what you are looking for and our team can help you check the available options.</p><a href="#contact" className="tape-btn tape-btn-outline">Discuss your requirement <ArrowRight size={16}/></a></div>
       </section>
 
-      <section className="promise-row section-pad">
-        <div><span className="promise-icon"><Heart/></span><h3>Selected with care</h3><p>Thoughtful picks for quality and style.</p></div>
-        <div><span className="promise-icon"><ShieldCheck/></span><h3>Personal attention</h3><p>Friendly help when choosing your fabric.</p></div>
-        <div><span className="promise-icon"><Truck/></span><h3>Easy enquiries</h3><p>Connect with us for product and order details.</p></div>
+      <section className="tape-capabilities" id="capabilities">
+        <div className="tape-section-head reveal"><div><span className="tape-kicker dark-kicker">WHAT YOU CAN ENQUIRE ABOUT</span><h2>Details that make<br/><em>the difference.</em></h2></div><p>Product specifications and availability can be confirmed directly with our team.</p></div>
+        <div className="tape-feature-grid">{features.map(({icon:Icon,title,text},i)=><div className="tape-feature reveal" key={title}><span className="tape-feature-icon"><Icon/></span><small>0{i+1}</small><h3>{title}</h3><p>{text}</p></div>)}</div>
       </section>
 
-      <section className="visit section-pad" id="visit"><div><span className="eyebrow">LET'S CONNECT</span><h2>Something caught<br/><em>your eye?</em></h2><p>We would love to help you find the right one. Get in touch for product details, availability and orders.</p></div><div className="visit-actions"><Link href="/products" className="button button-dark">Browse products <ArrowRight size={17}/></Link><a href="https://wa.me/" className="button button-whatsapp"><Phone size={16}/> WhatsApp enquiry</a><small>Update this WhatsApp link with your business number before launch.</small></div></section>
+      <section className="tape-cta" id="contact"><div className="reveal"><span className="tape-kicker">LET'S TALK TAPES</span><h2>Have a product<br/><em>requirement?</em></h2><p>Tell us which tape you need, the quantity and any preferred specifications. We’ll help you with the next step.</p></div><div className="tape-cta-actions reveal"><Link href="/products" className="tape-btn tape-btn-light">View product catalogue <ArrowRight size={17}/></Link><a href="https://wa.me/" className="tape-btn tape-btn-outline"><MessageCircle size={17}/> WhatsApp enquiry</a><small>Business WhatsApp number needs to be added before launch.</small></div></section>
 
-      <footer className="footer"><Link href="/" className="brand footer-brand"><span className="brand-mark">G<span>✳</span></span><span className="brand-copy"><strong>GUNAVATHI DEVI</strong><small>TEXTILES</small></span></Link><p>Beautiful textiles. Thoughtfully chosen.</p><div><Link href="/products">Products</Link><a href="#story">Our story</a><a href="#visit">Contact</a><Link href="/admin">Admin</Link></div><small>© {new Date().getFullYear()} Gunavathi Devi Textiles. All rights reserved.</small></footer>
+      <footer className="tape-footer"><Link href="/" className="tape-brand footer-tape-brand"><span className="tape-brand-icon">G<span>✳</span></span><span><strong>GUNAVATHI DEVI</strong><small>TEXTILE TAPES & WOVEN PRODUCTS</small></span></Link><p>Name Rope&nbsp; · &nbsp;Name Tape&nbsp; · &nbsp;Plain Tape</p><div><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a><Link href="/admin">Admin</Link></div><small>© {new Date().getFullYear()} Gunavathi Devi Textiles. All rights reserved.</small></footer>
     </main>
   );
 }
