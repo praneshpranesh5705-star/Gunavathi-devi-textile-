@@ -139,6 +139,12 @@ export async function createProduct(
       category: input.category,
       published: input.published,
       sort_order: await nextSortOrder(),
+      stock_quantity: input.stockQuantity,
+      width: input.width,
+      length: input.length,
+      color: input.color,
+      minimum_order: input.minimumOrder,
+      availability_status: input.availabilityStatus,
     })
     .select()
     .single();
@@ -167,6 +173,12 @@ export async function updateProduct(
       image_url: input.imageUrl,
       category: input.category,
       published: input.published,
+      stock_quantity: input.stockQuantity,
+      width: input.width,
+      length: input.length,
+      color: input.color,
+      minimum_order: input.minimumOrder,
+      availability_status: input.availabilityStatus,
     })
     .eq("id", id)
     .select()
