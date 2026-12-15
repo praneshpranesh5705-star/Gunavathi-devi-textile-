@@ -13,7 +13,11 @@ async function requireUser() {
 function revalidateCatalogue(){revalidatePath("/");revalidatePath("/products");revalidatePath("/admin");revalidatePath("/products/[slug]","page");}
 function readInput(formData:FormData):ProductInput{
  const requested=String(formData.get("category")??"");
- return {name:String(formData.get("name")??"").trim(),price:String(formData.get("price")??"").trim(),unit:String(formData.get("unit")??"").trim(),description:String(formData.get("description")??"").trim(),imageUrl:String(formData.get("imageUrl")??"").trim(),category:(CATEGORIES as readonly string[]).includes(requested)?requested:"",published:formData.get("published")==="on"||formData.get("published")==="true"};
+ const rawStock=String(formData.get("stockQuantity")??"").trim();
+ const stockQuantity=rawStock===""?null:Number(rawStock);
+ const rawAvailability=String(formData.get("availabilityStatus")??"ask");
+ const availabilityStatus=["in_stock","out_of_stock","made_to_order","ask"].includes(rawAvailability)?rawAvailability:"ask";
+ return {name:String(formData.get("name")??"").trim(),price:String(formData.get("price")??"").trim(),unit:String(formData.get("unit")??"").trim(),description:String(formData.get("description")??"").trim(),imageUrl:String(formData.get("imageUrl")??"").trim(),category:(CATEGORIES as readonly string[]).includes(requested)?requested:"",published:formData.get("published")==="on"||formData.get("published")==="true",stockQuantity:Number.isInteger(stockQuantity)&&stockQuantity!==null&&stockQuantity>=0?stockQuantity:null,width:String(formData.get("width")??"").trim(),length:String(formData.get("length")??"").trim(),color:String(formData.get("color")??"").trim(),minimumOrder:String(formData.get("minimumOrder")??"").trim(),availabilityStatus:availabilityStatus as ProductInput["availabilityStatus"]};
 }
 function validate(input:ProductInput):string|null{
  if(!input.name)return "Product name is required.";if(input.name.length>120)return "Product name is too long (120 characters maximum).";if(!input.price)return "Price is required.";if(!input.imageUrl)return "Please upload a product image.";if(!(CATEGORIES as readonly string[]).includes(input.category))return "Choose Name Rope, Name Tape or Plain Tape.";return null;
