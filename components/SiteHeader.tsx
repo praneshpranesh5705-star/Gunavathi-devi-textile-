@@ -33,9 +33,10 @@ export default function SiteHeader() {
   }, [open]);
 
   const links = [
-    { href: "#collections", label: "Collections" },
-    { href: "#about", label: "About" },
-    { href: "#contact", label: "Contact" },
+    { href: "/", label: "Home" },
+    { href: "/products", label: "Products" },
+    { href: "/#about", label: "About" },
+    { href: "/#contact", label: "Contact" },
   ];
 
   return (
