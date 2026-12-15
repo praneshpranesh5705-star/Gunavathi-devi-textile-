@@ -45,6 +45,14 @@ Open **Table Editor** in the sidebar. You should see an empty `products` table. 
 
 ---
 
+## Step 2A — Enable the Admin Media Studio
+
+After the main schema is installed, open **SQL Editor → New query** in the same Gunavathi Devi Supabase project. Open this repository file and run its full contents:
+
+`supabase/migrations/20261216000000_add_site_media_studio.sql`
+
+This creates the `site_media` table and a public-read, owner-write `site-media` Storage bucket. The upload manager accepts JPG, PNG, WebP and AVIF photos up to 8 MB, plus MP4, WebM and MOV videos up to 50 MB. New uploads are saved as drafts; publish them from **/admin/media** when you are ready. Only published media appears on the homepage.
+
 ## Step 3 — Copy your API credentials
 
 1. In Supabase, open **Settings** (the gear icon) → **API**.
@@ -161,7 +169,7 @@ That is the difference from the old version. Before, step 5 would have shown the
 These are the things only you can do — they need your accounts and your credentials.
 
 - [ ] Create the Supabase project (Step 1)
-- [ ] Run `supabase/schema.sql` (Step 2)
+- [ ] Run `supabase/schema.sql` (Step 2)\n- [ ] Run the Admin Media Studio migration (Step 2A)
 - [ ] Copy the Project URL and anon key (Step 3)
 - [ ] Create your owner account and disable public sign-ups (Step 4)
 - [ ] Set the environment variables locally and on Vercel (Step 5)
