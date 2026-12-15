@@ -12,6 +12,7 @@ import {
   Pencil,
   Plus,
   Trash2,
+  Images,
 } from "lucide-react";
 import ProductEditor from "@/components/admin/ProductEditor";
 import {
@@ -57,6 +58,8 @@ export default function AdminDashboard({
             {products.filter((p) => !p.published).length} hidden
           </p>
         </div>
+        <div className="flex flex-wrap gap-3">
+        <a href="/admin/media" className="border border-brand text-brand rounded-xl px-5 py-3 font-bold flex items-center gap-2 hover:bg-brand/5"><Images size={18}/> Media Studio</a>
         <button
           type="button"
           onClick={() => {
@@ -67,6 +70,7 @@ export default function AdminDashboard({
         >
           <Plus size={18} /> Add product
         </button>
+        </div>
       </div>
 
       {/* ------------------------------------------------------------------ */}
