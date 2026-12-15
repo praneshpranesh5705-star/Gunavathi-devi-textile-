@@ -26,12 +26,34 @@ create table if not exists public.products (
   unit        text        not null default '',
   description text        not null default '',
   image_url   text        not null default '',
-  category    text        not null default 'Name Tape & Name Rope',
+  category    text        not null default 'Name Tape',
+  stock_quantity integer,
+  width       text        not null default '',
+  length      text        not null default '',
+  color       text        not null default '',
+  minimum_order text      not null default '',
+  availability_status text not null default 'ask',
   sort_order  integer     not null default 0,
   published   boolean     not null default true,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+
+-- Upgrade an existing products table safely when this full setup file is re-run.
+alter table public.products
+  add column if not exists stock_quantity integer,
+  add column if not exists width text not null default '',
+  add column if not exists length text not null default '',
+  add column if not exists color text not null default '',
+  add column if not exists minimum_order text not null default '',
+  add column if not exists availability_status text not null default 'ask';
+
+alter table public.products drop constraint if exists products_stock_quantity_nonnegative;
+alter table public.products add constraint products_stock_quantity_nonnegative
+  check (stock_quantity is null or stock_quantity >= 0);
+alter table public.products drop constraint if exists products_availability_status_check;
+alter table public.products add constraint products_availability_status_check
+  check (availability_status in ('in_stock','out_of_stock','made_to_order','ask'));
 
 -- The storefront always queries published rows in sort order, so index that.
 create index if not exists products_published_sort_idx
@@ -162,60 +184,10 @@ create policy "Owner can delete product images"
 
 
 -- ---------------------------------------------------------------------------
--- 5. Seed the four original products
+-- 5. Catalogue starts empty
 -- ---------------------------------------------------------------------------
--- These are the products that were previously hardcoded in the page. They are
--- inserted only if the table is empty, so re-running this file will not
--- duplicate them or overwrite edits you have made.
--- ---------------------------------------------------------------------------
-insert into public.products (name, slug, price, unit, description, image_url, category, sort_order, published)
-select * from (values
-  (
-    'Cotton Name Tape',
-    'cotton-name-tape',
-    '₹120',
-    'per roll',
-    'Durable woven name tapes for school uniforms, garments, bags and custom labelling.',
-    'https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=900&q=85',
-    'Name Tape & Name Rope',
-    1,
-    true
-  ),
-  (
-    'Custom Printed Name Tape',
-    'custom-printed-name-tape',
-    '₹180',
-    'per roll',
-    'Custom name tapes with your required text, colour and finish for uniforms and garments.',
-    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85',
-    'Name Tape & Name Rope',
-    2,
-    true
-  ),
-  (
-    'Woven Name Rope',
-    'woven-name-rope',
-    '₹250',
-    'per bundle',
-    'Strong woven name ropes and textile cords suitable for garment and identification applications.',
-    'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=85',
-    'Name Tape & Name Rope',
-    3,
-    true
-  ),
-  (
-    'Custom Textile Labels',
-    'custom-textile-labels',
-    '₹300',
-    'per order',
-    'Made-to-order textile labels and name products for schools, businesses and garment units.',
-    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85',
-    'Name Tape & Name Rope',
-    4,
-    true
-  )
-) as seed(name, slug, price, unit, description, image_url, category, sort_order, published)
-where not exists (select 1 from public.products);
+-- Add only real Name Rope, Name Tape and Plain Tape products from /admin.
+-- Do not publish placeholder prices, stock quantities or illustrative images.
 
 
 -- ---------------------------------------------------------------------------
