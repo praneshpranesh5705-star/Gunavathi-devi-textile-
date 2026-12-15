@@ -32,7 +32,8 @@ You should see **Success. No rows returned**. That is correct — the file creat
 
 ### What it just created
 
-- A `products` table with the four original products already in it.
+- An empty `products` table ready for your real Name Rope, Name Tape and Plain Tape listings.
+- Inventory fields for stock quantity, width, length, colour, minimum order and availability.
 - **Row Level Security** policies: anyone may read published products; only a signed-in user may add, edit or delete.
 - A **`product-images`** storage bucket, publicly readable but writable only by a signed-in user.
 
@@ -40,7 +41,7 @@ You should see **Success. No rows returned**. That is correct — the file creat
 
 ### Verify it worked
 
-Open **Table Editor** in the sidebar. You should see a `products` table with four rows: Cotton Name Tape, Custom Printed Name Tape, Woven Name Rope, Custom Textile Labels.
+Open **Table Editor** in the sidebar. You should see an empty `products` table. Add only your real tape products from the admin page; do not enter estimated prices or stock values. Woven Name Rope, Custom Textile Labels.
 
 ---
 
