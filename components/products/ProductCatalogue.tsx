@@ -8,10 +8,15 @@ const categories = ["All tapes", "Name Rope", "Name Tape", "Plain Tape"] as cons
 type Category = (typeof categories)[number];
 
 function getTapeCategory(product: Product): Exclude<Category, "All tapes"> | null {
-  const value = `${product.category} ${product.name}`.toLowerCase();
-  if (value.includes("plain")) return "Plain Tape";
-  if (value.includes("rope")) return "Name Rope";
-  if (value.includes("name tape") || value.includes("tape")) return "Name Tape";
+  const name = product.name.toLowerCase();
+  if (name.includes("plain")) return "Plain Tape";
+  if (name.includes("rope")) return "Name Rope";
+  if (name.includes("name tape") || name.includes("tape")) return "Name Tape";
+
+  const category = product.category.toLowerCase().trim();
+  if (category === "plain tape") return "Plain Tape";
+  if (category === "name rope") return "Name Rope";
+  if (category === "name tape") return "Name Tape";
   return null;
 }
 
