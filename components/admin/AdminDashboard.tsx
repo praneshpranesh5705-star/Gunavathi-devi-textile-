@@ -199,6 +199,14 @@ function ProductRow({
           <p className="muted text-sm mt-1">
             <b className="text-deep">{product.price}</b> {product.unit} • {product.category}
           </p>
+          <p className="muted-soft text-xs mt-2">
+            Availability: {({in_stock:"In stock",out_of_stock:"Out of stock",made_to_order:"Made to order",ask:"Ask for availability"} as const)[product.availabilityStatus]}
+            {product.stockQuantity !== null ? ` • Stock: ${product.stockQuantity}` : ""}
+            {product.width ? ` • Width: ${product.width}` : ""}
+            {product.length ? ` • Length: ${product.length}` : ""}
+            {product.color ? ` • Colour: ${product.color}` : ""}
+            {product.minimumOrder ? ` • MOQ: ${product.minimumOrder}` : ""}
+          </p>
           <p className="muted-soft text-sm mt-2 line-clamp-2">{product.description}</p>
 
           {(toggleState.error || moveState.error) && (
