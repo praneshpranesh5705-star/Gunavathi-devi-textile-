@@ -46,7 +46,7 @@ export default function ProductCatalogue({ products }: { products: Product[] }) 
             {product.imageUrl ? <img src={product.imageUrl} alt={product.name}/> : <div className="catalogue-no-image">GDT <small>TEXTILE TAPES</small></div>}
             <span>{getTapeCategory(product)}</span><b><ArrowUpRight size={19}/></b>
           </div>
-          <div className="catalogue-card-info"><div><small>{product.category}</small><h2>{product.name}</h2><p>{product.description || "Contact us for product specifications and availability."}</p></div><strong>{product.price} <small>{product.unit}</small></strong></div>
+          <div className="catalogue-card-info"><div><small>{product.category}</small><h2>{product.name}</h2><p>{product.description || "Contact us for product specifications and availability."}</p></div><strong>{product.price} <small>{product.unit}</small><small className="block mt-2 font-normal text-[#8a8178]">{({in_stock:"In stock",out_of_stock:"Out of stock",made_to_order:"Made to order",ask:"Ask availability"} as const)[product.availabilityStatus]}</small></strong></div>
         </Link>)}
       </div> : <div className="catalogue-empty"><span>GDT</span><h2>{products.length ? "No matching tape products" : "Our catalogue is being prepared."}</h2><p>{products.length ? "Try another category or search term." : "Please contact us for Name Rope, Name Tape and Plain Tape availability. Product listings will appear here once added through the admin panel."}</p><a href="https://wa.me/918610732094" className="catalogue-enquire">Enquire about tapes ↗</a></div>}
     </section>
