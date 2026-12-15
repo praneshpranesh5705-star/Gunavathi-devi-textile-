@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CheckCircle2, ImagePlus, Loader2, Trash2, Video, Eye, EyeOff } from "lucide-react";
+import { CheckCircle2, ImagePlus, Loader2, Trash2, Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type MediaItem = {
