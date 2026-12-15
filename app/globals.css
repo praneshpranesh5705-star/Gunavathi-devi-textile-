@@ -46,3 +46,6 @@
 .tape-media-empty p{font-size:11px;color:#777069;margin:8px 0 0}
 @media(max-width:800px){.tape-media-showcase{padding:70px 7%}.tape-media-grid{grid-template-columns:1fr 1fr;gap:16px}}
 @media(max-width:480px){.tape-media-grid{grid-template-columns:1fr}.tape-media-caption strong{font-size:17px}}
+
+/* Keep portrait manufacturing videos fully visible inside the media gallery */
+.tape-media-frame video{object-fit:contain;background:#211f1c}
