@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { listPublishedMedia } from "@/lib/media";
 import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Ruler, Palette, PackageCheck, Layers3, Scissors, Sparkles } from "lucide-react";
 
 const products = [
@@ -32,7 +33,8 @@ const features = [
   { icon: PackageCheck, title: "Bulk enquiries", text: "Contact us for roll quantities, availability and bulk orders." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const media = await listPublishedMedia();
   return (
     <main className="tape-site">
       <div className="tape-topline">GUNAVATHI DEVI TEXTILES <span>·</span> NAME ROPE · NAME TAPE · PLAIN TAPE</div>
@@ -76,6 +78,22 @@ export default function HomePage() {
       <section className="tape-detail-band">
         <div className="tape-detail-image reveal"><div className="tape-detail-label">TEXTURE<br/><em>MATTERS.</em></div></div>
         <div className="tape-detail-copy reveal"><span className="tape-kicker">A CLOSER LOOK</span><h2>Made to meet<br/><em>your requirement.</em></h2><p>Different applications call for different tape widths, colours, textures and roll lengths. Tell us what you are looking for and our team can help you check the available options.</p><a href="#contact" className="tape-btn tape-btn-outline">Discuss your requirement <ArrowRight size={16}/></a></div>
+      </section>
+
+      <section className="tape-media-showcase" id="media">
+        <div className="tape-section-head reveal"><div><span className="tape-kicker dark-kicker">FROM OUR WORKSPACE</span><h2>Real products.<br/><em>Real process.</em></h2></div><p>Browse photos and videos shared by Gunavathi Devi Textiles. New media is added by our team.</p></div>
+        {media.length > 0 ? (
+          <div className="tape-media-grid">
+            {media.map((item) => <article className="tape-media-card reveal" key={item.id}>
+              <div className="tape-media-frame">
+                {item.media_type === "video" ? <video src={item.public_url} controls playsInline preload="metadata"/> : <img src={item.public_url} alt={item.title || item.category} loading="lazy"/>}
+              </div>
+              <div className="tape-media-caption"><span>{item.category}</span><strong>{item.title}</strong></div>
+            </article>)}
+          </div>
+        ) : (
+          <div className="tape-media-empty"><span>GDT / MEDIA</span><p>Our product and manufacturing photos will appear here soon.</p></div>
+        )}
       </section>
 
       <section className="tape-capabilities" id="capabilities">
