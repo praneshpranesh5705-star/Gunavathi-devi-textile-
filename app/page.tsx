@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listPublishedMedia } from "@/lib/media";
+import ScrollPlayVideo from "@/components/ScrollPlayVideo";
 import { whatsappLink } from "@/lib/types";
 import { ArrowRight, ArrowUpRight, Menu, MessageCircle, Ruler, Palette, PackageCheck, Layers3, Scissors, Sparkles } from "lucide-react";
 
@@ -87,7 +88,7 @@ export default async function HomePage() {
           <div className="tape-media-grid">
             {media.map((item) => <article className="tape-media-card reveal" key={item.id}>
               <div className="tape-media-frame">
-                {item.media_type === "video" ? <video src={item.public_url} controls playsInline preload="metadata"/> : <img src={item.public_url} alt={item.title || item.category} loading="lazy"/>}
+                {item.media_type === "video" ? <ScrollPlayVideo src={item.public_url} title={item.title || item.category}/> : <img src={item.public_url} alt={item.title || item.category} loading="lazy"/>}
               </div>
               <div className="tape-media-caption"><span>{item.category}</span><strong>{item.title}</strong></div>
             </article>)}
