@@ -226,6 +226,19 @@ export default function ProductEditor({
             ))}
           </select>
 
+          <div className="mt-5 rounded-xl border border-black/10 bg-[#fbfaf7] p-4">
+            <h4 className="font-semibold text-deep">Product specifications</h4>
+            <p className="muted text-xs mt-1">Fill only the details that apply to this tape product.</p>
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <div><label htmlFor="width" className="block text-xs font-semibold">Width</label><input id="width" name="width" defaultValue={product?.width ?? ""} placeholder="e.g. 10 mm" className="w-full mt-1 border rounded-lg px-3 py-2 text-sm"/></div>
+              <div><label htmlFor="length" className="block text-xs font-semibold">Length / roll</label><input id="length" name="length" defaultValue={product?.length ?? ""} placeholder="e.g. 50 metres" className="w-full mt-1 border rounded-lg px-3 py-2 text-sm"/></div>
+              <div><label htmlFor="color" className="block text-xs font-semibold">Colour</label><input id="color" name="color" defaultValue={product?.color ?? ""} placeholder="e.g. White, Red" className="w-full mt-1 border rounded-lg px-3 py-2 text-sm"/></div>
+              <div><label htmlFor="minimumOrder" className="block text-xs font-semibold">Minimum order</label><input id="minimumOrder" name="minimumOrder" defaultValue={product?.minimumOrder ?? ""} placeholder="e.g. 10 rolls" className="w-full mt-1 border rounded-lg px-3 py-2 text-sm"/></div>
+              <div><label htmlFor="stockQuantity" className="block text-xs font-semibold">Stock quantity (optional)</label><input id="stockQuantity" name="stockQuantity" type="number" min="0" step="1" defaultValue={product?.stockQuantity ?? ""} placeholder="Leave blank if unknown" className="w-full mt-1 border rounded-lg px-3 py-2 text-sm"/></div>
+              <div><label htmlFor="availabilityStatus" className="block text-xs font-semibold">Availability</label><select id="availabilityStatus" name="availabilityStatus" defaultValue={product?.availabilityStatus ?? "ask"} className="w-full mt-1 border rounded-lg px-3 py-2 text-sm bg-white"><option value="ask">Ask for availability</option><option value="in_stock">In stock</option><option value="out_of_stock">Out of stock</option><option value="made_to_order">Made to order</option></select></div>
+            </div>
+          </div>
+
           <label htmlFor="description" className="block text-sm font-semibold text-deep mt-5">
             Description
           </label>
