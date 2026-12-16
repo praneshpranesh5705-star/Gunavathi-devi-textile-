@@ -62,25 +62,36 @@ Do not discuss unrelated product categories such as sarees or garments.
 Published product catalogue (JSON):
 ${JSON.stringify(catalogue)}`;
 
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
+    const requestBody = JSON.stringify({
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: validMessages.map((message) => ({
+        role: message.role,
+        parts: [{ text: message.text }],
+      })),
+      generationConfig: { maxOutputTokens: 500 },
+    });
+
+    const callGemini = (model: string) =>
+      fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          body: requestBody,
+          signal: AbortSignal.timeout(25000),
         },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: validMessages.map((message) => ({
-            role: message.role,
-            parts: [{ text: message.text }],
-          })),
-          generationConfig: { maxOutputTokens: 500 },
-        }),
-        signal: AbortSignal.timeout(25000),
-      },
-    );
+      );
+
+    // If the primary Flash model is temporarily overloaded, try the lighter
+    // supported Flash model once before returning an error to the customer.
+    let response = await callGemini("gemini-3.8-flash");
+    if (response.status === 503) {
+      console.warn("[chat] Primary Gemini model is busy; trying fallback model.");
+      response = await callGemini("gemini-3.5-flash-lite");
+    }
 
     const result = await response.json();
     if (!response.ok) {
