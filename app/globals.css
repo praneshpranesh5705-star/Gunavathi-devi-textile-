@@ -79,3 +79,24 @@
 .gdt-chat-form button:disabled{opacity:.4;cursor:not-allowed}
 .gdt-chat-disclaimer{text-align:center;color:#9a9188;font-size:8px;padding:0 8px 9px;background:#fff}
 @media(max-width:480px){.gdt-chat-root{right:14px;bottom:14px}.gdt-chat-panel{bottom:62px;height:min(570px,calc(100dvh - 100px))}.gdt-chat-launcher{padding:14px 17px}}
+
+
+/* Welcome / intro screen */
+.gdt-welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#50372a 0%,#241a16 48%,#130f0d 100%);color:#f7ead8;padding:24px}
+.gdt-welcome-glow{position:absolute;width:min(78vw,680px);aspect-ratio:1;border:1px solid rgba(231,194,143,.13);border-radius:50%;box-shadow:0 0 0 42px rgba(231,194,143,.025),0 0 0 84px rgba(231,194,143,.018),0 0 100px rgba(0,0,0,.25)}
+.gdt-welcome-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:650px}
+.gdt-welcome-mark{width:66px;height:66px;border:1px solid rgba(231,194,143,.65);border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:34px;color:#f0d0a2;margin-bottom:26px}
+.gdt-welcome-mark span{font-size:13px;margin-left:2px;color:#d7a96d}
+.gdt-welcome-eyebrow{display:flex;align-items:center;gap:8px;color:#d9b98d;font-size:10px;letter-spacing:.28em;margin-bottom:20px}
+.gdt-welcome-content h1{font-family:Georgia,serif;font-size:clamp(29px,7vw,62px);font-weight:500;letter-spacing:.12em;line-height:1.15;margin:0;color:#fff3e2}
+.gdt-welcome-content h2{font-family:Georgia,serif;font-size:clamp(17px,3vw,25px);font-weight:400;letter-spacing:.48em;margin:13px 0 0 0;padding-left:.48em;color:#e2c39a}
+.gdt-welcome-rule{height:1px;width:min(230px,55vw);background:rgba(226,195,154,.22);margin:30px 0 20px;position:relative}
+.gdt-welcome-rule span{position:absolute;width:42px;height:2px;background:#d9b47e;left:50%;top:-.5px;transform:translateX(-50%)}
+.gdt-welcome-content p{font-size:10px;letter-spacing:.18em;color:#e8d7c2;margin:0 0 34px}
+.gdt-welcome-content p i{font-style:normal;color:#d9b47e;padding:0 7px}
+.gdt-welcome-enter{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:16px 25px;border:1px solid #d9b47e;background:#d9b47e;color:#241a16;font-size:11px;font-weight:700;letter-spacing:.16em;cursor:pointer;transition:background .2s,transform .2s}
+.gdt-welcome-enter:hover{background:#f0d5ad;transform:translateY(-2px)}
+.gdt-welcome-content>small{font-size:9px;letter-spacing:.2em;color:#bca58e;margin-top:22px}
+.gdt-welcome-corner{position:absolute;color:rgba(238,218,193,.48);font-size:9px;letter-spacing:.17em}
+.gdt-welcome-top{top:28px;left:28px}.gdt-welcome-bottom{bottom:28px;right:28px}
+@media(max-width:480px){.gdt-welcome-mark{width:56px;height:56px;margin-bottom:22px}.gdt-welcome-content p{font-size:9px;letter-spacing:.1em}.gdt-welcome-corner{font-size:7px;letter-spacing:.1em}.gdt-welcome-top{top:18px;left:16px}.gdt-welcome-bottom{bottom:18px;right:16px}}
