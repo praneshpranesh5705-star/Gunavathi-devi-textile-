@@ -100,3 +100,19 @@
 .gdt-welcome-corner{position:absolute;color:rgba(238,218,193,.48);font-size:9px;letter-spacing:.17em}
 .gdt-welcome-top{top:28px;left:28px}.gdt-welcome-bottom{bottom:28px;right:28px}
 @media(max-width:480px){.gdt-welcome-mark{width:56px;height:56px;margin-bottom:22px}.gdt-welcome-content p{font-size:9px;letter-spacing:.1em}.gdt-welcome-corner{font-size:7px;letter-spacing:.1em}.gdt-welcome-top{top:18px;left:16px}.gdt-welcome-bottom{bottom:18px;right:16px}}
+
+
+/* Animated automatic brand intro */
+.gdt-welcome-animate .gdt-welcome-mark{opacity:0;animation:gdtIntroFade .8s ease .15s forwards}
+.gdt-welcome-animate .gdt-welcome-eyebrow{opacity:0;animation:gdtIntroFade .7s ease .65s forwards}
+.gdt-welcome-animate .gdt-welcome-name{opacity:0;clip-path:inset(0 100% 0 0);animation:gdtNameReveal 1.8s cubic-bezier(.2,.75,.25,1) 1.05s forwards}
+.gdt-welcome-animate .gdt-welcome-textiles{opacity:0;animation:gdtIntroFade 1s ease 2.65s forwards}
+.gdt-welcome-animate .gdt-welcome-rule{transform:scaleX(0);transform-origin:center;animation:gdtRuleReveal .8s ease 3.15s forwards}
+.gdt-welcome-animate .gdt-welcome-products{opacity:0;animation:gdtIntroFade .8s ease 3.55s forwards}
+.gdt-welcome-animate .gdt-welcome-tagline{opacity:0;animation:gdtIntroFade .8s ease 4.05s forwards}
+.gdt-welcome-animate{animation:gdtWelcomeExit .7s ease 4.95s forwards}
+@keyframes gdtIntroFade{to{opacity:1}}
+@keyframes gdtNameReveal{0%{opacity:0;clip-path:inset(0 100% 0 0);letter-spacing:.22em}15%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0);letter-spacing:.12em}}
+@keyframes gdtRuleReveal{to{transform:scaleX(1)}}
+@keyframes gdtWelcomeExit{to{opacity:0;visibility:hidden;transform:scale(1.025);pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.gdt-welcome-animate *,.gdt-welcome-animate{animation-duration:.01ms!important;animation-delay:0ms!important}.gdt-welcome-animate{animation:none!important}}
